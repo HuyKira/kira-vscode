@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="Kira AI" width="76" />
+  <img src="https://raw.githubusercontent.com/HuyKira/kira-vscode/main/docs/images/logo.png" alt="Kira AI" width="76" />
 </p>
 
 <h1 align="center">kira-vscode</h1>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/VS%20Code-%5E1.96.0-007ACC?logo=visualstudiocode&logoColor=white" alt="VS Code ^1.96.0" />
-  <img src="https://img.shields.io/badge/version-v0.1.0-blue" alt="v0.1.0" />
+  <a href="https://open-vsx.org/extension/huykira/kira-vscode"><img src="https://img.shields.io/open-vsx/v/huykira/kira-vscode?label=Open%20VSX&color=a60ee5" alt="Open VSX Version" /></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
 </p>
 
@@ -44,11 +44,11 @@ Paste your Kira API key once — the extension loads text chat models directly f
 ## Screenshots
 
 <p align="center">
-  <img src="docs/images/studio.png" alt="Kira AI Studio in VS Code" width="820" />
+  <img src="https://raw.githubusercontent.com/HuyKira/kira-vscode/main/docs/images/studio.png" alt="Kira AI Studio in VS Code" width="820" />
 </p>
 
 <p align="center">
-  <img src="docs/images/thinking-modal.png" alt="Per-model Thinking effort modal" width="820" />
+  <img src="https://raw.githubusercontent.com/HuyKira/kira-vscode/main/docs/images/thinking-modal.png" alt="Per-model Thinking effort modal" width="820" />
 </p>
 
 ## Installation
