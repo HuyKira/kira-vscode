@@ -1,0 +1,180 @@
+{
+  "name": "kira-vscode",
+  "displayName": "Kira AI Studio",
+  "description": "Bring Kira AI chat models into VS Code Copilot Chat with Kira Studio, multi-key pool rotation, thinking effort config, and safe config sync.",
+  "version": "0.1.0",
+  "publisher": "huykira",
+  "license": "MIT",
+  "homepage": "https://github.com/HuyKira/kira-vscode#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HuyKira/kira-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HuyKira/kira-vscode/issues"
+  },
+  "icon": "media/logo.png",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "kira",
+    "kira-ai",
+    "copilot",
+    "byok",
+    "llm",
+    "chatLanguageModels",
+    "openai-compatible"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kira-ai",
+          "title": "Kira AI",
+          "icon": "media/kira-activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "kira-ai": [
+        {
+          "type": "webview",
+          "id": "kira.studioView",
+          "name": "Kira Studio"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kira.openStudio",
+        "title": "Open Kira Studio",
+        "category": "Kira AI",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "kira.syncConfig",
+        "title": "Sync Models to VS Code Config",
+        "category": "Kira AI",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "kira.refreshModels",
+        "title": "Refresh Model Catalog",
+        "category": "Kira AI",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "kira.openConfigFile",
+        "title": "Open chatLanguageModels.json",
+        "category": "Kira AI",
+        "icon": "$(json)"
+      },
+      {
+        "command": "kira.unsyncConfig",
+        "title": "Remove Kira Models from VS Code Config",
+        "category": "Kira AI"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "kira.openStudio",
+          "when": "view == kira.studioView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "kira.syncConfig",
+          "when": "view == kira.studioView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "kira.openConfigFile",
+          "when": "view == kira.studioView",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kira AI",
+      "properties": {
+        "kira.baseUrl": {
+          "type": "string",
+          "default": "https://kiraai.vn/api/v1",
+          "description": "Base URL for the Kira AI OpenAI-compatible API."
+        },
+        "kira.providerName": {
+          "type": "string",
+          "default": "KiraAI",
+          "description": "Provider display name written into VS Code chatLanguageModels.json."
+        },
+        "kira.connectionMode": {
+          "type": "string",
+          "enum": [
+            "proxy",
+            "direct"
+          ],
+          "enumDescriptions": [
+            "Route through built-in local loopback proxy (keeps API keys encrypted in VS Code SecretStorage, enables multi-key rotation and per-model thinking effort).",
+            "Write https://kiraai.vn/api/v1/chat/completions directly into chatLanguageModels.json (no local proxy required)."
+          ],
+          "default": "proxy",
+          "description": "How VS Code Copilot Chat connects to Kira AI."
+        },
+        "kira.proxyPort": {
+          "type": "number",
+          "default": 24182,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Loopback port on 127.0.0.1 used by the built-in Kira proxy."
+        },
+        "kira.syncLegacyCustomOAIModels": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also sync enabled models into github.copilot.chat.customOAIModels in settings.json (for older Copilot Chat versions)."
+        },
+        "kira.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically sync VS Code config whenever models or settings change in Kira Studio."
+        },
+        "kira.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "vi",
+            "en"
+          ],
+          "default": "auto",
+          "description": "Display language for Kira Studio UI."
+        },
+        "kira.chatLanguageModelsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to chatLanguageModels.json. Leave empty to auto-detect VS Code User directory."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.96.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
