@@ -1,4 +1,4 @@
-name: Release & Publish Open VSX
+name: Release & Publish Extensions
 
 on:
   push:
@@ -32,6 +32,12 @@ jobs:
 
       - name: Package VSIX
         run: npm run package
+
+      - name: Publish to VS Code Marketplace
+        if: env.VSCE_PAT != ''
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --packagePath kira-vscode-*.vsix -p "$VSCE_PAT"
 
       - name: Publish to Open VSX Registry
         if: env.OVSX_PAT != ''

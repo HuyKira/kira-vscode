@@ -19,6 +19,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/VS%20Code-%5E1.96.0-007ACC?logo=visualstudiocode&logoColor=white" alt="VS Code ^1.96.0" />
+  <a href="https://marketplace.visualstudio.com/items?itemName=huykira.kira-vscode"><img src="https://img.shields.io/visual-studio-marketplace/v/huykira.kira-vscode?label=VS%20Code%20Marketplace&color=007ACC" alt="VS Code Marketplace Version" /></a>
   <a href="https://open-vsx.org/extension/huykira/kira-vscode"><img src="https://img.shields.io/open-vsx/v/huykira/kira-vscode?label=Open%20VSX&color=a60ee5" alt="Open VSX Version" /></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
 </p>
@@ -53,7 +54,16 @@ Chỉ cần dán API key Kira một lần — extension tự tải danh sách mo
 
 ## Cài đặt
 
-### Cách 1 — Cài từ file `.vsix` (GitHub Releases)
+### Cách 1 — Cài trực tiếp từ kho Extension (khuyên dùng)
+
+- **VS Code**: tìm **`Kira AI Studio`** (`huykira.kira-vscode`) trong mục Extensions hoặc cài tại [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=huykira.kira-vscode).
+- **Cursor / Windsurf / Antigravity IDE / VSCodium**: tìm **`Kira AI Studio`** trong mục Extensions hoặc cài tại [Open VSX Registry](https://open-vsx.org/extension/huykira/kira-vscode).
+
+```bash
+code --install-extension huykira.kira-vscode
+```
+
+### Cách 2 — Cài từ file `.vsix` (GitHub Releases)
 
 Tải file `kira-vscode-0.1.0.vsix` tại mục [Releases](https://github.com/HuyKira/kira-vscode/releases) rồi chạy:
 
@@ -63,7 +73,7 @@ code --install-extension kira-vscode-0.1.0.vsix
 
 Hoặc trong VS Code: mở **Extensions** (`Cmd+Shift+X` / `Ctrl+Shift+X`) → bấm **`...`** → **Install from VSIX...**.
 
-### Cách 2 — Build từ mã nguồn
+### Cách 3 — Build từ mã nguồn
 
 Yêu cầu **Node.js 20+**:
 

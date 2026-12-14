@@ -170,6 +170,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "package": "npm run build && npx @vscode/vsce package --no-dependencies",
+    "publish:vsce": "npm run package && npx @vscode/vsce publish --packagePath kira-vscode-*.vsix",
     "publish:ovsx": "npm run package && npx ovsx publish kira-vscode-*.vsix"
   },
   "devDependencies": {

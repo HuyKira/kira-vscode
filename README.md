@@ -19,6 +19,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/VS%20Code-%5E1.96.0-007ACC?logo=visualstudiocode&logoColor=white" alt="VS Code ^1.96.0" />
+  <a href="https://marketplace.visualstudio.com/items?itemName=huykira.kira-vscode"><img src="https://img.shields.io/visual-studio-marketplace/v/huykira.kira-vscode?label=VS%20Code%20Marketplace&color=007ACC" alt="VS Code Marketplace Version" /></a>
   <a href="https://open-vsx.org/extension/huykira/kira-vscode"><img src="https://img.shields.io/open-vsx/v/huykira/kira-vscode?label=Open%20VSX&color=a60ee5" alt="Open VSX Version" /></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
 </p>
@@ -53,7 +54,16 @@ Paste your Kira API key once — the extension loads text chat models directly f
 
 ## Installation
 
-### Option 1 — Install from `.vsix` (GitHub Releases)
+### Option 1 — Install from Marketplace (Recommended)
+
+- **VS Code**: search **`Kira AI Studio`** (`huykira.kira-vscode`) in Extensions, or install from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=huykira.kira-vscode).
+- **Cursor / Windsurf / Antigravity IDE / VSCodium**: search **`Kira AI Studio`** in Extensions, or install from [Open VSX Registry](https://open-vsx.org/extension/huykira/kira-vscode).
+
+```bash
+code --install-extension huykira.kira-vscode
+```
+
+### Option 2 — Install from `.vsix` (GitHub Releases)
 
 Download `kira-vscode-0.1.0.vsix` from [Releases](https://github.com/HuyKira/kira-vscode/releases) and install:
 
@@ -63,7 +73,7 @@ code --install-extension kira-vscode-0.1.0.vsix
 
 Or in VS Code: **Extensions** (`Cmd+Shift+X` / `Ctrl+Shift+X`) → **`...`** → **Install from VSIX...**.
 
-### Option 2 — Build from source
+### Option 3 — Build from source
 
 Requires **Node.js 20+**:
 
